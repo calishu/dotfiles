@@ -18,6 +18,7 @@
       nixOS = nixpkgs.lib.nixosSystem {
         specialArgs = {inherit inputs;};
         modules = [
+          ./apps.nix
           ./nixos/configuration.nix
 
           # required dependencies for the rice
