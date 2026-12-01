@@ -9,7 +9,11 @@
         ./hardware-configuration.nix
     ];
     security.sudo.enable = true;
-    
+
+    boot.loader.systemd-boot.enable = true;
+    boot.loader.efi.canTouchEfiVariables = true;
+    boot.kernelPackages = pkgs.linuxPackages_latest;
+
     nixpkgs = {
         overlays = [];
         config = {
@@ -23,8 +27,6 @@
         };
     };
 
-    networking.hostName = "nixOS";
-
     users.users = {
         calishu = {
             initialPassword = "password";
@@ -33,6 +35,14 @@
             extraGroups = [ "wheel" ];
         };
     };
+
+    networking.hostName = "nixOS";
+
+    time.timeZone = "Europe/Berlin";
+
+    i18n.defaultLocale = "de_DE.UTF-8";
+
+    console.keyMap = "de";
 
     system.stateVersion = "26.05";
 }
